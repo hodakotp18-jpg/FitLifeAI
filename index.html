@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff8f1">
+  <meta name="description" content="FitLife AI - رفيقك للتغذية والتمارين وإدارة المطبخ">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>FitLife AI</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">F</div><div><b>FitLife AI</b><small>رحلتك لصحة وتوازن أفضل</small></div></div>
+    <div class="top-actions"><span id="net-status" class="status">● متصل</span><button class="icon-btn" id="install-btn" hidden>تثبيت التطبيق</button><button class="icon-btn" id="theme-btn" aria-label="تغيير المظهر">◐</button></div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-label">القائمة الرئيسية</div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="home">⌂ <span>الرئيسية</span></button>
+        <button class="nav-item" data-page="coach">✦ <span>المدرب الذكي</span></button>
+        <button class="nav-item" data-page="kitchen">♨ <span>مدير المطبخ</span></button>
+        <button class="nav-item" data-page="meals">◉ <span>وجباتي والوصفات</span></button>
+        <button class="nav-item" data-page="workouts">↗ <span>التمارين والفيديوهات</span></button>
+        <button class="nav-item" data-page="inbody">▤ <span>تحليل InBody</span></button>
+        <button class="nav-item" data-page="food">◎ <span>تحليل الطعام</span></button>
+        <button class="nav-item" data-page="progress">⌁ <span>تقدمي</span></button>
+        <button class="nav-item" data-page="settings">⚙ <span>الإعدادات والبيانات</span></button>
+      </nav>
+      <div class="offline-note"><b>مصمم للعمل دون إنترنت</b><p>بياناتك الأساسية تُحفظ على هذا الجهاز. مزامنة الأجهزة تحتاج خدمة خلفية لاحقًا.</p></div>
+    </aside>
+    <main id="main" class="main-content" tabindex="-1"></main>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav">
+    <button data-page="home" class="active">⌂<small>الرئيسية</small></button>
+    <button data-page="kitchen">♨<small>المطبخ</small></button>
+    <button data-page="meals">◉<small>الوجبات</small></button>
+    <button data-page="workouts">↗<small>التمارين</small></button>
+    <button data-page="progress">⌁<small>تقدمي</small></button>
+  </nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
