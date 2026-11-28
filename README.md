@@ -33,3 +33,9 @@
 - لا تضع مفاتيح API داخل ملفات الواجهة. يجب تنفيذ الذكاء الاصطناعي من خلال Backend آمن.
 - الفيديوهات الخارجية تتطلب الإنترنت. التشغيل دون اتصال يتطلب ملفات فيديو متاحة قانونيًا ومضافة إلى التطبيق.
 - يلزم اختبار حقيقي على الأجهزة والمتصفحات المستهدفة قبل اعتبار النشر إنتاجيًا.
+
+
+## Fix v5 (mobile input compatibility)
+- Adds direct-gesture focus handling for mobile form controls.
+- Removes touch-action manipulation from form fields and enforces mobile-friendly 16px input sizing.
+- Bumps the service-worker cache to v3 so deployed clients fetch the updated shell.

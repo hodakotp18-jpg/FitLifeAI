@@ -12,7 +12,7 @@ function render(page="home"){
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  const main=document.getElementById("main");
  const views={home,coach,kitchen,meals,workouts,inbody,food,progress,settings};
- main.innerHTML=(views[page]||home)();main.dataset.page=page;
+ main.innerHTML=(views[page]||home)();main.dataset.currentPage=page;
 }
 function home(){const p=data.profile;return `${pageHead("أهلًا بيكي في FitLife AI","مساحتك لتنظيم التغذية والتمارين والتقدم")}
 <div class="grid stats">
@@ -38,7 +38,7 @@ function kitchen(){return `${pageHead("مدير المطبخ","سجلي المت
 <div class="card" style="margin-top:16px"><h2 class="section-title">قائمة المشتريات</h2><p class="muted">تتولد تلقائيًا من مكونات الوصفات بعد ربط الوصفات بخطة الوجبات. يمكن حاليًا تسجيل المخزون ومراجعته.</p></div>`}
 function meals(){return `${pageHead("وجباتي والوصفات","الوصفة تشمل المكونات والكميات وخطوات التحضير ورابط الفيديو")}
 <div class="card"><h2 class="section-title">إضافة وصفة</h2><form id="meal-form"><div class="form-grid">${field("اسم الوجبة","name","مثال: دجاج مشوي بالأرز")}${field("السعرات (اختياري)","calories","مثال: 450","number")}${field("البروتين بالجرام","protein","مثال: 35","number")}${field("الكربوهيدرات بالجرام","carbs","مثال: 50","number")}${field("الدهون بالجرام","fat","مثال: 12","number")}${field("وقت التحضير","time","مثال: 25 دقيقة")}${field("رابط فيديو التحضير (اختياري)","video","رابط فيديو")}</div><div class="field" style="margin-top:12px"><label>المكونات والكميات (كل مكوّن في سطر)</label><textarea name="ingredients" rows="3" placeholder="150 جرام صدور دجاج&#10;100 جرام أرز"></textarea></div><div class="field" style="margin-top:12px"><label>خطوات التحضير (كل خطوة في سطر)</label><textarea name="steps" rows="4" placeholder="1- اغسلي الأرز..."></textarea></div><div class="form-actions"><button class="btn primary">حفظ الوصفة</button></div></form></div>
-<div class="grid two" style="margin-top:16px">${data.meals.length?data.meals.map((m,i)=>`<article class="card"><h3 class="section-title">${esc(m.name)}</h3><p class="muted">${m.calories?esc(m.calories)+" سعرة • ":""}${m.time?esc(m.time):""}</p><p><span class="tag">بروتين ${esc(m.protein||"—")}g</span> <span class="tag">كارب ${esc(m.carbs||"—")}g</span> <span class="tag">دهون ${esc(m.fat||"—")}g</span></p><b>المكونات</b><p>${esc(m.ingredients||"—").replace(/\n/g,"<br>")}</p><b>طريقة التحضير</b><ol class="recipe-steps">${(m.steps||"").split("\\n").filter(Boolean).map(s=>`<li>${esc(s)}</li>`).join("")||"<li>لم تُضف خطوات بعد.</li>"}</ol>${m.video?`<div class="video-box"><a href="${esc(m.video)}" target="_blank" rel="noopener">مشاهدة فيديو التحضير ↗</a><p class="muted">الفيديو الخارجي يحتاج إنترنت ما لم يتم تنزيله قانونيًا وإضافته للمكتبة.</p></div>`:""}<button class="small-btn danger" onclick="removeItem('meals',${i})">حذف الوصفة</button></article>`).join(""):`<div class="empty">لم تُسجل وصفات بعد.</div>`}</div>`}
+<div class="grid two" style="margin-top:16px">${data.meals.length?data.meals.map((m,i)=>`<article class="card"><h3 class="section-title">${esc(m.name)}</h3><p class="muted">${m.calories?esc(m.calories)+" سعرة • ":""}${m.time?esc(m.time):""}</p><p><span class="tag">بروتين ${esc(m.protein||"—")}g</span> <span class="tag">كارب ${esc(m.carbs||"—")}g</span> <span class="tag">دهون ${esc(m.fat||"—")}g</span></p><b>المكونات</b><p>${esc(m.ingredients||"—").replace(/\n/g,"<br>")}</p><b>طريقة التحضير</b><ol class="recipe-steps">${(m.steps||"").split("\n").filter(Boolean).map(s=>`<li>${esc(s)}</li>`).join("")||"<li>لم تُضف خطوات بعد.</li>"}</ol>${m.video?`<div class="video-box"><a href="${esc(m.video)}" target="_blank" rel="noopener">مشاهدة فيديو التحضير ↗</a><p class="muted">الفيديو الخارجي يحتاج إنترنت ما لم يتم تنزيله قانونيًا وإضافته للمكتبة.</p></div>`:""}<button class="small-btn danger" onclick="removeItem('meals',${i})">حذف الوصفة</button></article>`).join(""):`<div class="empty">لم تُسجل وصفات بعد.</div>`}</div>`}
 function workouts(){return `${pageHead("التمارين والفيديوهات","سجلي التمارين المنزلية وتمارين الجيم مع شرحها")}
 <div class="card"><h2 class="section-title">إضافة تمرين</h2><form id="workout-form"><div class="form-grid">${field("اسم التمرين","name","مثال: Glute Bridge")}<div class="field"><label>مكان التمرين</label><select name="place"><option value="home">المنزل</option><option value="gym">الجيم</option></select></div>${field("العضلات المستهدفة","muscles","مثال: الأرداف")}${field("الجولات","sets","3","number")}${field("التكرارات أو المدة","reps","12","text")}${field("الراحة بين الجولات","rest","60 ثانية")}${field("رابط فيديو الشرح","video","رابط فيديو")}</div><div class="field" style="margin-top:12px"><label>ملاحظات الأداء والأخطاء الشائعة</label><textarea name="notes" rows="3"></textarea></div><div class="form-actions"><button class="btn primary">حفظ التمرين</button></div></form></div>
 <div class="grid two" style="margin-top:16px">${data.workouts.length?data.workouts.map((w,i)=>`<article class="card"><h3 class="section-title">${esc(w.name)}</h3><span class="tag">${w.place==="home"?"المنزل":"الجيم"}</span><p class="muted">${esc(w.muscles||"")} • ${esc(w.sets||"")} جولات × ${esc(w.reps||"")} • راحة ${esc(w.rest||"—")}</p><p>${esc(w.notes||"")}</p>${w.video?`<div class="video-box"><a href="${esc(w.video)}" target="_blank" rel="noopener">مشاهدة فيديو التمرين ↗</a></div>`:""}<button class="small-btn danger" onclick="removeItem('workouts',${i})">حذف</button></article>`).join(""):`<div class="empty">لم تُسجل تمارين بعد. أضيفي التمارين وروابط فيديوهاتها.</div>`}</div>
@@ -60,7 +60,20 @@ function settings(){return `${pageHead("الإعدادات والبيانات","
 function removeItem(key,i){if(!confirm("متأكدة من الحذف؟"))return;data[key].splice(i,1);save();render(document.getElementById("main").dataset.page);toast("تم الحذف")}
 function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="FitLifeAI-backup.json";a.click();URL.revokeObjectURL(a.href);toast("تم تجهيز النسخة الاحتياطية")}
 function clearData(){if(!confirm("سيتم حذف كل بيانات FitLife AI من هذا المتصفح. هل صدّرت نسخة احتياطية؟"))return;data=structuredClone(initial);save();render("settings");toast("تم مسح البيانات")}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)render(b.dataset.page)});
+// Mobile: explicitly focus form controls during the user's direct touch/pointer gesture.
+document.addEventListener("pointerdown",e=>{
+ const field=e.target.closest("input:not([type=hidden]), textarea, select");
+ if(!field || field.disabled || field.readOnly) return;
+ try { field.focus({preventScroll:true}); } catch (_) { field.focus(); }
+},true);
+// Fallback for older mobile browsers without Pointer Events.
+document.addEventListener("touchend",e=>{
+ const field=e.target.closest && e.target.closest("input:not([type=hidden]), textarea, select");
+ if(!field || field.disabled || field.readOnly) return;
+ try { field.focus({preventScroll:true}); } catch (_) { field.focus(); }
+},{capture:true,passive:true});
+
+document.addEventListener("click",e=>{const b=e.target.closest("#nav [data-page], #mobile-nav [data-page]");if(b)render(b.dataset.page)});
 document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;const v=Object.fromEntries(new FormData(f).entries());
  if(f.id==="profile-form"){data.profile={...data.profile,...v};toast("تم حفظ الملف الشخصي")}
  if(f.id==="inventory-form"){if(!v.name.trim())return toast("اكتبي اسم المكوّن");data.inventory.push(v);toast("تمت إضافة المكوّن")}
@@ -69,7 +82,7 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;const
  if(f.id==="inbody-form"){data.inbody.push(v);toast("تم حفظ قراءة InBody")}
  if(f.id==="food-form"){data.foodLogs.push({...v,date:new Date().toLocaleDateString("ar-EG")});toast("تم تسجيل الطعام")}
  if(f.id==="log-form"){data.logs.push(v);toast("تم حفظ المتابعة")}
- save();const p=document.getElementById("main").dataset.page;render(p);
+ save();const p=document.getElementById("main").dataset.currentPage;render(p);
 });
 document.addEventListener("change",e=>{if(e.target.id==="import-file"){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);data={...structuredClone(initial),...x};save();render("settings");toast("تم استيراد البيانات")}catch(err){toast("ملف النسخة غير صالح")}};r.readAsText(file)}});
 document.getElementById("theme-btn").addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("fitlife_dark",document.body.classList.contains("dark"))});
